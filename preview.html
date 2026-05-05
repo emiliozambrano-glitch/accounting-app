@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accounting Basics - Emilio</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #eef6ff;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px 15px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #00b894;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #019875;
+}
+
+.hidden {
+  display: none;
+}
+
+.option {
+  display: block;
+  margin: 8px 0;
+  padding: 10px;
+  background: #dff9fb;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.correct {
+  background: #55efc4;
+}
+
+.wrong {
+  background: #ff7675;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- INTRO -->
+<div id="intro" class="card">
+  <h2>💰 What is Accounting?</h2>
+  <p>By Emilio</p>
+  <p>Accounting helps people track money. It is used in businesses and daily life to understand income and spending.</p>
+  <p>If you understand accounting, you can make better money decisions.</p>
+  <button onclick="startLesson()">Start</button>
+</div>
+
+<!-- LESSON -->
+<div id="lesson" class="card hidden">
+  <h3>📘 Lesson</h3>
+
+  <p><b>What is it?</b><br>
+  Accounting is the process of recording and tracking money.</p>
+
+  <p><b>Why it matters</b><br>
+  It helps you know where your money goes and avoid problems.</p>
+
+  <p><b>How it works</b><br>
+  You record income (money in) and expenses (money out).</p>
+
+  <p><b>Example</b><br>
+  If you earn $50 and spend $20, accounting shows you still have $30.</p>
+
+  <p><b>Common mistake</b><br>
+  Not tracking small expenses like snacks or subscriptions.</p>
+
+  <p><b>Key Takeaways:</b></p>
+  <ul>
+    <li>Track money in and out</li>
+    <li>Helps you stay organized</li>
+    <li>Useful for businesses and personal life</li>
+    <li>Avoid spending more than you earn</li>
+  </ul>
+
+  <button onclick="startActivity()">Next</button>
+</div>
+
+<!-- ACTIVITY -->
+<div id="activity" class="card hidden">
+  <h3>🎮 Activity: Income or Expense?</h3>
+  <p>Is this money coming IN or going OUT?</p>
+
+  <p><b>Buying food</b></p>
+  <button onclick="checkActivity('expense')">Expense</button>
+  <button onclick="checkActivity('income')">Income</button>
+
+  <p id="activityFeedback"></p>
+
+  <button onclick="startQuiz()">Next</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="card hidden">
+  <h3>📝 Quiz</h3>
+  <p id="question"></p>
+  <div id="options"></div>
+  <p id="feedback"></p>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="card hidden">
+  <h3>📊 Results</h3>
+  <p id="score"></p>
+  <button onclick="restart()">Retry</button>
+</div>
+
+</div>
+
+<script>
+
+let currentQuestion = 0;
+let score = 0;
+
+const quizData = [
+{
+q: "What is accounting?",
+options: ["Tracking money", "Playing games", "Cooking food", "Driving cars"],
+correct: 0
+},
+{
+q: "Income means:",
+options: ["Money out", "Money in", "Money lost", "Money hidden"],
+correct: 1
+},
+{
+q: "Expense means:",
+options: ["Money saved", "Money earned", "Money spent", "Money found"],
+correct: 2
+},
+{
+q: "Why is accounting important?",
+options: ["For fun only", "To track money", "To waste time", "To confuse people"],
+correct: 1
+},
+{
+q: "Example of income:",
+options: ["Buying food", "Getting paid", "Paying bills", "Shopping"],
+correct: 1
+},
+{
+q: "Example of expense:",
+options: ["Salary", "Gift money", "Buying shoes", "Winning money"],
+correct: 2
+},
+{
+q: "Common mistake:",
+options: ["Tracking money", "Ignoring small expenses", "Saving money", "Planning budget"],
+correct: 1
+},
+{
+q: "If you earn $100 and spend $40, you have:",
+options: ["$60", "$140", "$40", "$0"],
+correct: 0
+}
+];
+
+function startLesson() {
+  intro.classList.add("hidden");
+  lesson.classList.remove("hidden");
+}
+
+function startActivity() {
+  lesson.classList.add("hidden");
+  activity.classList.remove("hidden");
+}
+
+function checkActivity(answer) {
+  const feedback = document.getElementById("activityFeedback");
+  if(answer === "expense") {
+    feedback.innerText = "✅ Correct! Buying food is an expense.";
+  } else {
+    feedback.innerText = "❌ Not correct. Buying food is money going out.";
+  }
+}
+
+function startQuiz() {
+  activity.classList.add("hidden");
+  quiz.classList.remove("hidden");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  document.getElementById("feedback").innerText = "";
+  let q = quizData[currentQuestion];
+  document.getElementById("question").innerText = q.q;
+  let optionsHTML = "";
+
+  q.options.forEach((opt, index) => {
+    optionsHTML += `<div class="option" onclick="checkAnswer(${index})">${opt}</div>`;
+  });
+
+  document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function checkAnswer(index) {
+  let correct = quizData[currentQuestion].correct;
+
+  if(index === correct) {
+    score++;
+    document.getElementById("feedback").innerText = "✅ Correct!";
+  } else {
+    document.getElementById("feedback").innerText = "❌ Wrong!";
+  }
+
+  currentQuestion++;
+
+  setTimeout(() => {
+    if(currentQuestion < quizData.length) {
+      loadQuestion();
+    } else {
+      showResults();
+    }
+  }, 1000);
+}
+
+function showResults() {
+  quiz.classList.add("hidden");
+  results.classList.remove("hidden");
+
+  let percent = (score / quizData.length) * 100;
+  document.getElementById("score").innerText =
+    `Score: ${score}/${quizData.length} (${percent.toFixed(0)}%)`;
+}
+
+function restart() {
+  currentQuestion = 0;
+  score = 0;
+  results.classList.add("hidden");
+  intro.classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
